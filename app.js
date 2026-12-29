@@ -13,7 +13,6 @@ const MONETIZATION_CONFIG = {
     coursera: { utm_source: 'devnest', utm_medium: 'affiliate' },
     udemy: { utm_source: 'devnest', utm_medium: 'affiliate' },
     oreilly: { utm_source: 'devnest', utm_medium: 'affiliate' },
-    cbtnuggets: { utm_source: 'devnest' },
     amazon: { tag: 'devnest-20' }
   },
   // Custom redirect wrapper if using an ad-network or link-cloaker (optional)
@@ -113,16 +112,6 @@ const TUTORIALS_DATA = [
     level: 'Beginner', type: 'Course',
     tags: ['ccna', 'ccnp', 'cisco', 'networking', 'certification'],
     date: '2026-06-20', views: 7200,
-  },
-  {
-    id: -1, category: 'networking', freeTrial: true, trialLabel: '7-Day Free Trial',
-    title: 'CBT Nuggets – IT Certification Training',
-    description: "Expert-led video training for IT certifications including Cisco, CompTIA, and AWS. Students will practice real-world scenarios using integrated virtual labs and practice exams.",
-    url: 'https://www.cbtnuggets.com/pricing',
-    source: 'CBT Nuggets', author: 'CBT Nuggets Team',
-    level: 'Beginner', type: 'Course',
-    tags: ['ccna', 'comptia', 'cisco', 'aws', 'certification', 'it-training'],
-    date: '2026-06-20', views: 9500,
   },
   {
     id: -37, category: 'networking', badge: '🎥 FREE',
@@ -856,7 +845,7 @@ function applyFilters() {
   const q = state.search.toLowerCase().trim();
   const qClean = q.startsWith('#') ? q.substring(1) : q;
   let list = TUTORIALS_DATA.filter(t => {
-    if (t.id === -17 || t.id === -1) return false;
+    if (t.id === -17) return false;
     const matchSearch = !q || [t.title, t.description, t.source, t.author].some(s => s.toLowerCase().includes(q)) || t.tags.some(tag => tag.toLowerCase().includes(qClean));
     const matchCat = state.category === 'all' || t.category === state.category;
     return matchSearch && matchCat;
@@ -872,7 +861,7 @@ function renderCategories() {
   if (!grid) return;
   const counts = {};
   TUTORIALS_DATA.forEach(t => {
-    if (t.id !== -17 && t.id !== -1) {
+    if (t.id !== -17) {
       counts[t.category] = (counts[t.category] || 0) + 1;
     }
   });
@@ -949,9 +938,8 @@ function renderFeatured() {
     </div>
   `;
 
-  // Fetch trials
+  // Fetch trial promotion
   const oreilly = TUTORIALS_DATA.find(t => t.id === -17);
-  const cbt = TUTORIALS_DATA.find(t => t.id === -1);
 
   let trialsHtml = '';
   if (oreilly) {
@@ -968,24 +956,6 @@ function renderFeatured() {
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
           <span style="font-size: 0.8rem; color: var(--text3);">by ${oreilly.author}</span>
           <a href="${getAffiliateUrl(oreilly.url)}" target="_blank" rel="noopener noreferrer" class="btn-featured" style="background: linear-gradient(135deg, #ffaa00, #ff6b00); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
-            Start Trial <span>→</span>
-          </a>
-        </div>
-      </div>
-    `;
-  }
-
-  if (cbt) {
-    trialsHtml += `
-      <div class="bento-card trial trial-cbt-nuggets animate-in" style="--i:2">
-        <div>
-          <span class="trial-badge">${cleanText(cbt.trialLabel)}</span>
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 0.5rem; line-height: 1.3;">${cbt.title}</h3>
-          <p style="font-size: 0.88rem; color: var(--text2); line-height: 1.5; margin-bottom: 1.5rem;">${cbt.description}</p>
-        </div>
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
-          <span style="font-size: 0.8rem; color: var(--text3);">by ${cbt.author}</span>
-          <a href="${getAffiliateUrl(cbt.url)}" target="_blank" rel="noopener noreferrer" class="btn-featured" style="background: linear-gradient(135deg, #ffaa00, #ff6b00); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
             Start Trial <span>→</span>
           </a>
         </div>
@@ -1086,7 +1056,7 @@ function renderTutorialCard(t) {
 function updateHeroBadgeCount() {
   const heroBadge = $('#hero-badge-count');
   if (!heroBadge) return;
-  const totalTutorials = TUTORIALS_DATA.filter(t => t.id !== -17 && t.id !== -1).length;
+  const totalTutorials = TUTORIALS_DATA.filter(t => t.id !== -17).length;
   heroBadge.textContent = `${totalTutorials} Curated Resources`;
 }
 
