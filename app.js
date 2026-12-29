@@ -395,7 +395,7 @@ const TUTORIALS_DATA = [
   {
     id: -43, category: 'devops', freeTrial: true, trialLabel: '7-Day Free Trial',
     title: 'Coursera – Popular Courses & Professional Certificates',
-    description: "Access thousands of online online courses, professional certificates, and degrees from leading universities and companies. Students will learn flexible, in-demand skills in software development, cloud computing, and cybersecurity at their own pace.",
+    description: "Access thousands of online courses, professional certificates, and degrees from leading universities and companies. Students will learn flexible, in-demand skills in software development, cloud computing, and cybersecurity at their own pace.",
     url: 'https://www.coursera.org/explore/most-popular-courses',
     source: 'Coursera', author: 'University & Industry Partners',
     level: 'Beginner', type: 'Course',
@@ -589,7 +589,6 @@ let state = {
   search: '',
   category: 'all',
   page: 1,
-  tutorials: [...TUTORIALS_DATA],
 };
 
 // ── HELPERS ───────────────────────────────────────────────────────────────────
@@ -598,32 +597,22 @@ const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 function getCategoryById(id) { return CATEGORIES.find(c => c.id === id); }
 
-function levelClass(l) { return `level-${l.toLowerCase()}`; }
-function typeClass(t) { return `type-${t.toLowerCase()}`; }
-
-// Estimate duration in minutes if not explicitly defined on the tutorial
-function getDurationMinutes(t) {
-  if (t.duration) return t.duration;
-  switch (t.type) {
-    case 'Video': return 45;
-    case 'Article': return 15;
-    case 'Course': return 1200; // 20 hours
-    case 'Interactive': return 90;
-    default: return 30;
-  }
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
-// Format duration label from minutes
-function getDurationLabel(minutes) {
-  if (minutes < 60) {
-    return `${minutes}m`;
-  }
-  const hours = Math.floor(minutes / 60);
-  const mins = minutes % 60;
-  if (mins === 0) {
-    return `${hours}h`;
-  }
-  return `${hours}h ${mins}m`;
+function scrollToTutorials() {
+  const tutSec = document.getElementById('tutorials');
+  if (!tutSec) return;
+  const nav = $('#navbar');
+  const navOffset = nav ? nav.offsetHeight : 0;
+  const top = tutSec.getBoundingClientRect().top + window.scrollY - navOffset;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 }
 
 // ── SEO & URL SYNCHRONIZATION HELPERS ──────────────────────────────────────────
@@ -667,7 +656,6 @@ function updateMetaFromState() {
 
 function syncUrlFromState() {
   if (window.location.pathname.includes('/blog/')) return;
-  const url = new URL(window.location.href);
   const params = new URLSearchParams();
 
   if (state.category && state.category !== 'all') {
@@ -689,32 +677,29 @@ function syncUrlFromState() {
 
 function loadStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
+  let hasDeepLink = false;
 
   if (params.has('category')) {
-    state.category = params.get('category');
+    const catVal = params.get('category');
+    if (catVal && getCategoryById(catVal)) {
+      state.category = catVal;
+      hasDeepLink = true;
+    } else {
+      state.category = 'all';
+    }
   }
   if (params.has('search')) {
-    const searchVal = params.get('search');
-    state.search = searchVal;
-    const searchInput = $('#search-input');
-    if (searchInput) searchInput.value = searchVal;
+    const searchVal = params.get('search') || '';
+    if (searchVal.trim() !== '') {
+      state.search = searchVal;
+      const searchInput = $('#search-input');
+      if (searchInput) searchInput.value = searchVal;
+      hasDeepLink = true;
+    }
   }
 
   updateCatFilter();
-}
-
-let toastTimeout = null;
-function showToast(msg, dur = 2500) {
-  const el = $('#toast');
-  if (el) {
-    el.textContent = msg;
-    el.classList.add('show');
-    if (toastTimeout) clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-      el.classList.remove('show');
-      toastTimeout = null;
-    }, dur);
-  }
+  return hasDeepLink;
 }
 
 
@@ -739,7 +724,6 @@ function getSuggestions(query) {
         suggestions.push({
           type: 'category',
           term: term,
-          html: `<span>${cat.name}</span>`
         });
       }
     }
@@ -756,7 +740,6 @@ function getSuggestions(query) {
         suggestions.push({
           type: 'tag',
           term: term,
-          html: `<span>${tag}</span>`
         });
       }
     }
@@ -771,7 +754,6 @@ function getSuggestions(query) {
         suggestions.push({
           type: 'title',
           term: term,
-          html: `<span>${t.title}</span>`
         });
       }
     }
@@ -789,18 +771,26 @@ function renderSuggestions(suggestions) {
   if (suggestions.length === 0) {
     container.innerHTML = '';
     container.classList.add('hidden');
-    if (searchInput) searchInput.setAttribute('aria-expanded', 'false');
+    if (searchInput) {
+      searchInput.setAttribute('aria-expanded', 'false');
+      searchInput.removeAttribute('aria-activedescendant');
+    }
     return;
   }
 
-  container.innerHTML = suggestions.map((s, idx) => `
-    <div class="suggestion-item" data-term="${s.term.replace(/"/g, '&quot;')}" role="option" id="suggestion-item-${idx}">
-      ${s.html}
-    </div>
-  `).join('');
+  container.innerHTML = suggestions.map((s, idx) => {
+    const safeTerm = escapeHtml(s.term);
+    return `
+    <div class="suggestion-item" data-term="${safeTerm}" role="option" aria-selected="false" id="suggestion-item-${idx}">
+      <span>${safeTerm}</span>
+    </div>`;
+  }).join('');
 
   container.classList.remove('hidden');
-  if (searchInput) searchInput.setAttribute('aria-expanded', 'true');
+  if (searchInput) {
+    searchInput.setAttribute('aria-expanded', 'true');
+    searchInput.removeAttribute('aria-activedescendant');
+  }
 
   container.querySelectorAll('.suggestion-item').forEach(item => {
     item.addEventListener('mousedown', (e) => {
@@ -820,11 +810,7 @@ function selectSuggestion(term) {
   state.page = 1;
   hideSuggestions();
   renderTutorials();
-  
-  const tutSec = document.getElementById('tutorials');
-  if (tutSec) {
-    tutSec.scrollIntoView({ behavior: 'smooth' });
-  }
+  scrollToTutorials();
 }
 
 function hideSuggestions() {
@@ -857,7 +843,7 @@ function updateHighlight() {
       }
     } else {
       item.classList.remove('active');
-      item.removeAttribute('aria-selected');
+      item.setAttribute('aria-selected', 'false');
     }
   });
   if (highlightedIndex === -1 && searchInput) {
@@ -1053,11 +1039,6 @@ function renderTutorials(reset = true) {
   if (loadMore) {
     loadMore.classList.toggle('hidden', slice.length >= filtered.length);
   }
-  
-  const loadMoreBtn = $('#load-more-btn');
-  if (loadMoreBtn) {
-    loadMoreBtn.dataset.total = filtered.length;
-  }
 
   observeAnimations();
   updateScrollButtons();
@@ -1101,34 +1082,12 @@ function renderTutorialCard(t) {
   </article>`;
 }
 
-
-
-// ── UPDATE STATS TARGETS DYNAMICALLY ───────────────────────────────────────────
-function updateStatsTargets() {
-  const tutorialsEl = $('#stat-tutorials');
-  const categoriesEl = $('#stat-categories');
-  const sourcesEl = $('#stat-sources');
+// ── UPDATE HERO BADGE COUNT ────────────────────────────────────────────────────
+function updateHeroBadgeCount() {
   const heroBadge = $('#hero-badge-count');
-
+  if (!heroBadge) return;
   const totalTutorials = TUTORIALS_DATA.filter(t => t.id !== -17 && t.id !== -1).length;
-  const totalCategories = CATEGORIES.length;
-  const totalSources = new Set(TUTORIALS_DATA.filter(t => t.id !== -17 && t.id !== -1).map(t => t.source)).size;
-
-  if (tutorialsEl) {
-    tutorialsEl.dataset.target = totalTutorials;
-    tutorialsEl.dataset.suffix = '';
-  }
-  if (categoriesEl) {
-    categoriesEl.dataset.target = totalCategories;
-    categoriesEl.dataset.suffix = '';
-  }
-  if (sourcesEl) {
-    sourcesEl.dataset.target = totalSources;
-    sourcesEl.dataset.suffix = '';
-  }
-  if (heroBadge) {
-    heroBadge.textContent = `${totalTutorials} Curated Resources`;
-  }
+  heroBadge.textContent = `${totalTutorials} Curated Resources`;
 }
 
 // ── POPULATE SELECTS ───────────────────────────────────────────────────────────
@@ -1142,31 +1101,7 @@ function populateSelects() {
   }
 }
 
-// ── STATS COUNTER ANIMATION ────────────────────────────────────────────────────
-function animateCounters() {
-  $$('.stat-num[data-target]').forEach(el => {
-    const target = parseInt(el.dataset.target);
-    const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : '+';
-    let start = 0;
-    const step = Math.ceil(target / 60);
-    const timer = setInterval(() => {
-      start = Math.min(start + step, target);
-      el.textContent = start + (start >= target ? suffix : '');
-      if (start >= target) clearInterval(timer);
-    }, 25);
-  });
-}
-
-// ── INTERSECTION OBSERVER (entrance anims + counter) ──────────────────────────
-let counterDone = false;
-const statsObserver = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting && !counterDone) {
-    counterDone = true;
-    animateCounters();
-    statsObserver.disconnect();
-  }
-}, { threshold: 0.5 });
-
+// ── INTERSECTION OBSERVER (entrance animations) ───────────────────────────────
 const animationsObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -1309,8 +1244,7 @@ function bindEvents() {
         state.page = 1;
         hideSuggestions();
         renderTutorials();
-        const tutSec = document.getElementById('tutorials');
-        if (tutSec) tutSec.scrollIntoView({ behavior: 'smooth' });
+        scrollToTutorials();
       });
     }
 
@@ -1335,8 +1269,7 @@ function bindEvents() {
             state.search = searchInput.value;
             hideSuggestions();
             renderTutorials();
-            const tutSec = document.getElementById('tutorials');
-            if (tutSec) tutSec.scrollIntoView({ behavior: 'smooth' });
+            scrollToTutorials();
           }
         } else if (e.key === 'Escape') {
           e.preventDefault();
@@ -1346,8 +1279,7 @@ function bindEvents() {
         if (e.key === 'Enter') {
           state.search = searchInput.value;
           renderTutorials();
-          const tutSec = document.getElementById('tutorials');
-          if (tutSec) tutSec.scrollIntoView({ behavior: 'smooth' });
+          scrollToTutorials();
         }
       }
     });
@@ -1416,18 +1348,18 @@ function bindEvents() {
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 function init() {
-  loadStateFromUrl();
-  updateStatsTargets();
   populateSelects();
+  const hasDeepLink = loadStateFromUrl();
+  updateHeroBadgeCount();
   renderCategories();
   renderFeatured();
   renderTutorials();
   bindEvents();
   observeAnimations();
 
-  // Connect statsObserver once
-  const stats = $('.hero-stats');
-  if (stats) statsObserver.observe(stats);
+  if (hasDeepLink) {
+    requestAnimationFrame(() => scrollToTutorials());
+  }
 
   // Animate hero entrance staggered
   setTimeout(() => {
