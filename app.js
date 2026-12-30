@@ -322,7 +322,7 @@ const TUTORIALS_DATA = [
     date: '2026-06-21', views: 24000,
   },
   {
-    id: -11, category: 'software-dev', badge: '🎓 FREE',
+    id: -11, category: 'software-dev', badge: '🏅 FREE + CERT',
     title: 'Harvard CS50x – Introduction to Computer Science',
     description: "Harvard's premier introduction to computer science, covering C, Python, SQL, and algorithms. Students will build problem-solving skills and complete challenging programming projects.",
     url: 'https://cs50.harvard.edu/x/',
@@ -472,9 +472,9 @@ const TUTORIALS_DATA = [
     date: '2026-09-20', views: 21500,
   },
   {
-    id: -120, category: 'devops', badge: '🛠️ FREE TOOL',
+    id: -120, category: 'devops', badge: '🔑 FREE',
     title: 'Killercoda – Interactive Kubernetes & Linux Scenarios',
-    description: "Free, browser-based interactive Linux and Kubernetes environments with zero installation required. Students will practice real terminal scenarios, deploy container workloads, and prepare for CNCF certifications.",
+    description: "Browser-based interactive Linux and Kubernetes playgrounds with zero local setup (free accounts require a one-time card verification with no charge). Students will practice real terminal scenarios, deploy container workloads, and prepare for CNCF certifications.",
     url: 'https://killercoda.com/',
     source: 'Killercoda', author: 'Kim Wuestkamp & Community',
     level: 'Intermediate', type: 'Interactive',
@@ -877,10 +877,9 @@ function renderCategories() {
   });
 
   grid.innerHTML = sortedCategories.map((cat, idx) => `
-    <a href="?category=${state.category === cat.id ? 'all' : cat.id}"
+    <button type="button"
        class="cat-card animate-in ${state.category === cat.id ? 'active' : ''}"
        data-catid="${cat.id}"
-       role="button" tabindex="0"
        aria-label="Filter by ${cat.name}"
        aria-pressed="${state.category === cat.id ? 'true' : 'false'}"
        style="--cat-color: ${cat.color}">
@@ -892,12 +891,11 @@ function renderCategories() {
         <span class="cat-name">${cat.name}</span>
         <span class="cat-count">${counts[cat.id] || 0} resources</span>
       </div>
-    </a>
+    </button>
   `).join('');
 
   grid.querySelectorAll('.cat-card').forEach(card => {
-    const handler = (e) => {
-      if (e) e.preventDefault();
+    card.addEventListener('click', () => {
       const id = card.dataset.catid;
       const isSelecting = (state.category !== id);
       state.category = isSelecting ? id : 'all';
@@ -905,9 +903,7 @@ function renderCategories() {
       updateCatFilter();
       renderCategories();
       renderTutorials();
-    };
-    card.addEventListener('click', handler);
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') handler(e); });
+    });
   });
 
   observeAnimations();
@@ -1026,6 +1022,12 @@ function cleanText(str) {
   return str.replace(/[^\x00-\x7F]/g, "").trim();
 }
 
+function formatBadgeLabel(badge) {
+  if (!badge) return '';
+  if (badge.startsWith('🔑')) return 'Free Account';
+  return cleanText(badge);
+}
+
 function renderTutorialCard(t) {
   const cat = getCategoryById(t.category);
   const accessBadge = t.freeTrial
@@ -1033,7 +1035,7 @@ function renderTutorialCard(t) {
     : (t.freeAccount
       ? `<span class="access-badge">Free Account</span>`
       : (t.badge
-        ? `<span class="access-badge">${escapeHtml(cleanText(t.badge))}</span>`
+        ? `<span class="access-badge">${escapeHtml(formatBadgeLabel(t.badge))}</span>`
         : ''));
   const linkLabel = t.freeTrial ? `Start Trial <span aria-hidden="true">→</span>` : `Open <span aria-hidden="true">↗</span>`;
   const linkClass = t.freeTrial ? 'tut-link tut-link-trial' : 'tut-link';
@@ -1146,11 +1148,13 @@ function bindEvents() {
       const isOpen = mobileMenu.classList.toggle('open');
       hamburger.classList.toggle('open', isOpen);
       hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
     $$('.mobile-link').forEach(el => el.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
       hamburger.classList.remove('open');
       hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open menu');
     }));
   }
 
