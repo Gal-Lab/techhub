@@ -38,7 +38,7 @@ section[id] {
 
   --text: #141517;
   --text-secondary: #454952;
-  --text-muted: #676c78;
+  --text-muted: #5c616d;
 
   /* Editorial Mineral Teal Primary */
   --accent: #0f5c4d;
@@ -49,16 +49,16 @@ section[id] {
   --accent-border: rgba(15, 92, 77, 0.22);
 
   /* Editorial Ochre Warm Accent (Partner Trials) */
-  --warm: #b45309;
-  --warm-hover: #92400e;
+  --warm: #9a3412;
+  --warm-hover: #7c2d12;
   --warm-on: #ffffff;
   --warm-surface: #fdfaf3;
-  --warm-soft: rgba(180, 83, 9, 0.09);
-  --warm-border: rgba(180, 83, 9, 0.24);
+  --warm-soft: rgba(154, 52, 18, 0.09);
+  --warm-border: rgba(154, 52, 18, 0.24);
 
   /* Category Semantic Inks */
   --cat-software-dev: #1d4ed8;
-  --cat-devops: #b45309;
+  --cat-devops: #9a3412;
   --cat-security: #b91c1c;
   --cat-networking: #0f766e;
 
@@ -103,7 +103,7 @@ html.dark-mode {
   --text-muted: #848e9f;
 
   --accent: #147a66;
-  --accent-hover: #19947c;
+  --accent-hover: #0f6554;
   --accent-ink: #34c7a9;
   --accent-on: #ffffff;
   --accent-soft: rgba(52, 199, 169, 0.12);
@@ -939,6 +939,7 @@ input, select, textarea {
 }
 
 .cat-card {
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1100,7 +1101,7 @@ input, select, textarea {
   box-shadow: var(--shadow-xs);
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23676c78' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%235c616d' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   transition: border-color var(--transition), box-shadow var(--transition);
@@ -1469,13 +1470,19 @@ html.dark-mode .filter-select {
 }
 
 .blog-content code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  padding: 0.14rem 0.42rem;
+  padding: 0.1rem 0.42rem;
   border-radius: 5px;
   font-size: 0.86em;
+  line-height: 1.5;
   color: var(--text);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .blog-cta-box {
@@ -1712,9 +1719,18 @@ html.dark-mode .filter-select {
   .blog-container {
     padding: calc(var(--navbar-h) + 2.25rem) 1.25rem 4rem;
   }
+  .scroll-to-bottom {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
+  .hero-dateline {
+    font-size: 0.67rem;
+    letter-spacing: 0.06em;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
   .category-grid {
     grid-template-columns: 1fr;
   }
@@ -1733,8 +1749,8 @@ html.dark-mode .filter-select {
     width: 100%;
     min-width: 0;
   }
-  .back-to-top,
-  .scroll-to-bottom {
+  .back-to-top {
     right: 1rem;
+    bottom: 1rem;
   }
 }
