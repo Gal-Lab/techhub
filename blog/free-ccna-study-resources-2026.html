@@ -31,8 +31,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=1.2" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=2.0" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,7 +49,7 @@
       "name": "DevNest",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://devnest-learn.pages.dev/favicon.ico"
+        "url": "https://devnest-learn.pages.dev/hero_banner.webp"
       }
     },
     "datePublished": "2026-06-27",
@@ -60,130 +60,13 @@
     }
   }
   </script>
-  <style>
-    .blog-container {
-      max-width: 860px;
-      margin: calc(var(--navbar-h) + 3rem) auto 5rem;
-      padding: 0 2rem;
-    }
-    .blog-header {
-      margin-bottom: 2.5rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-    }
-    .blog-meta {
-      font-size: 0.9rem;
-      color: var(--text3);
-      margin-bottom: 1rem;
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .blog-meta span {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .blog-title {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.15;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.02em;
-    }
-    .blog-content {
-      font-size: 1.05rem;
-      line-height: 1.8;
-      color: var(--text2);
-    }
-    .blog-content h2 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--text);
-      margin: 3rem 0 1.25rem;
-      letter-spacing: -0.01em;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-    }
-    .blog-content h3 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text);
-      margin: 2.25rem 0 1rem;
-    }
-    .blog-content p {
-      margin-bottom: 1.5rem;
-    }
-    .blog-content ul, .blog-content ol {
-      margin-bottom: 1.5rem;
-      padding-left: 1.75rem;
-    }
-    .blog-content li {
-      margin-bottom: 0.5rem;
-    }
-    .blog-content strong {
-      color: var(--text);
-    }
-    .blog-content a {
-      color: var(--primary-light);
-      text-decoration: underline;
-      transition: color var(--transition);
-      font-weight: 500;
-    }
-    .blog-content a:hover {
-      color: var(--accent);
-    }
-    .light-mode .blog-content a {
-      color: var(--primary);
-    }
-    .light-mode .blog-content a:hover {
-      color: var(--accent);
-    }
-    .blog-content code {
-      font-family: var(--mono);
-      background: var(--surface2);
-      padding: 0.2rem 0.45rem;
-      border-radius: var(--radius-xs);
-      font-size: 0.9em;
-      color: var(--accent);
-    }
-    .light-mode .blog-content code {
-      background: rgba(0,0,0,0.06);
-      color: var(--primary);
-    }
-    .blog-cta-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      margin: 3.5rem 0;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .blog-cta-box h3 {
-      font-size: 1.6rem;
-      margin-bottom: 0.75rem;
-      color: var(--text);
-      font-weight: 800;
-    }
-    .blog-cta-box p {
-      margin-bottom: 1.5rem;
-      color: var(--text2);
-    }
-    .blog-cta-box .btn-primary {
-      box-shadow: 0 4px 20px rgba(124,92,255,0.4);
-    }
-  </style>
 </head>
 <body>
   <script>
     (function() {
       const theme = localStorage.getItem('theme');
-      if (theme === 'light' || (!theme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-        document.documentElement.classList.add('light-mode');
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark-mode');
       }
     })();
   </script>
@@ -193,15 +76,25 @@
   <header class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="../index.html" class="logo" id="logo-link">
-        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+            <polygon points="12 2.5 20 7.25 20 16.75 12 21.5 4 16.75 4 7.25"></polygon>
+            <circle cx="12" cy="12" r="2.25" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
         <span class="logo-text">Dev<span class="logo-accent">Nest</span></span>
       </a>
-      <nav class="nav-links" id="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
         <a href="../index.html" class="nav-link">Home</a>
         <a href="../index.html#categories" class="nav-link">Categories</a>
+        <a href="../index.html#tutorials" class="nav-link">Directory</a>
       </nav>
       <div class="nav-actions">
-         <button class="btn-ghost" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </div>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
@@ -213,17 +106,25 @@
   <nav aria-label="Mobile navigation" class="mobile-menu" id="mobile-menu">
     <a href="../index.html" class="mobile-link">Home</a>
     <a href="../index.html#categories" class="mobile-link">Categories</a>
+    <a href="../index.html#tutorials" class="mobile-link">Directory</a>
   </nav>
 
   <main id="main-content" tabindex="-1">
     <article class="blog-container">
+      <a href="../index.html" class="blog-back">← Back to Directory</a>
+
       <header class="blog-header">
         <div class="blog-meta">
-          <span>📅 June 27, 2026</span>
-          <span>✍️ DevNest Editors</span>
-          <span>📡 <a href="../index.html?category=networking">Networking</a></span>
+          <a href="../index.html?category=networking">Networking</a>
+          <span class="blog-meta-sep" aria-hidden="true">/</span>
+          <span>June 27, 2026</span>
+          <span class="blog-meta-sep" aria-hidden="true">/</span>
+          <span>DevNest Editors</span>
         </div>
         <h1 class="blog-title">The Best Free CCNA Study Resources in 2026: Pass the 200-301 Exam Without Spending a Dime</h1>
+        <p class="blog-lead">
+          A structured guide to the highest-signal free video courses, Packet Tracer labs, written references, and practice strategies aligned with Cisco's CCNA 200-301 syllabus.
+        </p>
       </header>
 
       <div class="blog-content">
@@ -242,48 +143,48 @@
 
         <h3>1. Jeremy's IT Lab – The CCNA Gold Standard</h3>
         <p>
-          Widely recognized as the single best free video course on the internet, 
-          <a href="../index.html?search=Jeremy%27s+IT+Lab">Jeremy's IT Lab CCNA Playlist</a> 
+          Widely recognized as the single best free video course on the internet,
+          <a href="../index.html?search=Jeremy%27s+IT+Lab">Jeremy's IT Lab CCNA Playlist</a>
           covers the entire 200-301 syllabus. Hosted by Jeremy McDowall, the course features clean, highly structured lessons that explain both basic and advanced concepts. What sets this resource apart is the inclusion of free hands-on <strong>Cisco Packet Tracer</strong> lab files and custom <strong>Anki flashcard decks</strong> for every single lecture. This ensures you actively configure routers and switches and retain the vast amount of terminology required for the exam.
         </p>
 
         <h3>2. Keith Barker – CCIE-Level Instruction</h3>
         <p>
-          If you want high-energy, detail-oriented lessons, 
-          <a href="../index.html?search=Keith+Barker">Keith Barker's Free CCNA Playlists</a> 
+          If you want high-energy, detail-oriented lessons,
+          <a href="../index.html?search=Keith+Barker">Keith Barker's Free CCNA Playlists</a>
           are essential. Keith is a veteran CCIE instructor whose passion for networking is contagious. His playlists cover networking fundamentals, IPv4 subnetting, OSPF, and automation. Keith's videos feature interactive quizzes and whiteboard demonstrations that force you to think like a real-world network engineer rather than someone just trying to pass a multiple-choice exam.
         </p>
 
         <h3>3. Kevin Wallace – Visual, Direct, and Practical</h3>
         <p>
-          With decades of experience teaching Cisco courses, dual CCIE Kevin Wallace brings exceptional clarity to his training. 
-          <a href="../index.html?search=Kevin+Wallace">Kevin Wallace's Free Cisco Playlists</a> 
+          With decades of experience teaching Cisco courses, dual CCIE Kevin Wallace brings exceptional clarity to his training.
+          <a href="../index.html?search=Kevin+Wallace">Kevin Wallace's Free Cisco Playlists</a>
           are perfect for breaking down the most difficult CCNA topics, including QoS (Quality of Service), cloud architectures, and network security. His bite-sized visual lectures are ideal for mastering specific domains where you feel weak or need a quick conceptual refresher.
         </p>
 
-        <h2>Official Training & In-Depth Written Guides</h2>
+        <h2>Official Training &amp; In-Depth Written Guides</h2>
         <p>
           While videos build your initial conceptual understanding, you need structured written guides and official training paths to fill in technical details, verify commands, and master configuration syntax.
         </p>
 
         <h3>Cisco Networking Academy (NetAcad)</h3>
         <p>
-          Did you know Cisco offers official, self-paced courses for free? 
-          <a href="../index.html?search=Cisco+Networking+Academy">Cisco Networking Academy</a> 
+          Did you know Cisco offers official, self-paced courses for free?
+          <a href="../index.html?search=Cisco+Networking+Academy">Cisco Networking Academy</a>
           provides official paths that introduce you to network automation, cybersecurity, Linux, and device configuration. NetAcad is also the primary way to download <strong>Cisco Packet Tracer</strong>, the industry-standard simulator, completely free of charge.
         </p>
 
         <h3>NetworkLessons</h3>
         <p>
-          If you learn best by reading clear, step-by-step technical articles, 
-          <a href="../index.html?search=NetworkLessons">NetworkLessons by Rene Molenaar</a> 
+          If you learn best by reading clear, step-by-step technical articles,
+          <a href="../index.html?search=NetworkLessons">NetworkLessons by Rene Molenaar</a>
           is a goldmine. While it is a premium platform, they offer hundreds of free lessons covering core routing protocols, switching principles, and subnetting. The lessons are written with minimal jargon and include clear diagrams and exact CLI commands.
         </p>
 
         <h3>Practical Networking</h3>
         <p>
-          For those struggling with the mathematical aspects of subnetting or the mechanics of packet routing, 
-          <a href="../index.html?search=Practical+Networking">Ed Harmoush's Practical Networking</a> 
+          For those struggling with the mathematical aspects of subnetting or the mechanics of packet routing,
+          <a href="../index.html?search=Practical+Networking">Ed Harmoush's Practical Networking</a>
           is an absolute lifesaver. His tutorials break down the exact flow of data through routers and switches, offering highly visual walkthroughs of the TCP/IP stack in action.
         </p>
 
@@ -296,13 +197,13 @@
             <strong>Cisco Packet Tracer:</strong> This lightweight, free simulator is perfect for CCNA candidates. It allows you to build custom topologies and practice CLI commands. It is officially provided for free via NetAcad.
           </li>
           <li>
-            <strong>Rob Riker's Tech Channel:</strong> If you want to move beyond Packet Tracer to more advanced virtualization, check out 
-            <a href="../index.html?search=Rob+Riker">Rob Riker's Tech Channel</a>. 
+            <strong>Rob Riker's Tech Channel:</strong> If you want to move beyond Packet Tracer to more advanced virtualization, check out
+            <a href="../index.html?search=Rob+Riker">Rob Riker's Tech Channel</a>.
             Rob provides detailed guides on setting up and labbing inside EVE-NG, along with complete CCNA/CCNP lab workbook solutions that test your troubleshooting limits.
           </li>
           <li>
-            <strong>CBT Nuggets YouTube Channel:</strong> For quick tips, configuration shortcuts, and real-world scenarios, the 
-            <a href="../index.html?search=CBT+Nuggets">CBT Nuggets YouTube channel</a> 
+            <strong>CBT Nuggets YouTube Channel:</strong> For quick tips, configuration shortcuts, and real-world scenarios, the
+            <a href="../index.html?search=CBT+Nuggets">CBT Nuggets YouTube channel</a>
             offers high-yield MicroNuggets that cover critical CLI operations.
           </li>
         </ul>
@@ -312,8 +213,8 @@
           As you approach the end of your studies, practice questions become your most valuable tool. They reveal knowledge gaps, help you get used to the pace of the actual exam, and teach you how to analyze tricky scenarios.
         </p>
         <p>
-          While the best mock tests are premium, you can utilize free diagnostic tools to check your progress. For those willing to invest a small amount on the absolute best practice environment, the 
-          <a href="../index.html?search=Boson">Boson ExSim-Max Exam Prep</a> 
+          While the best mock tests are premium, you can utilize free diagnostic tools to check your progress. For those willing to invest a small amount on the absolute best practice environment, the
+          <a href="../index.html?search=Boson">Boson ExSim-Max Exam Prep</a>
           simulates the difficulty of the real exam better than anything else. Using it ensures you won't be caught off guard by Cisco's scenario-based questions.
         </p>
 
@@ -359,34 +260,44 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="../index.html" class="logo">
-            <span class="logo-icon" aria-hidden="true">⬡</span>
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+                <polygon points="12 2.5 20 7.25 20 16.75 12 21.5 4 16.75 4 7.25"></polygon>
+                <circle cx="12" cy="12" r="2.25" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
             <span class="logo-text">Dev<span class="logo-accent">Nest</span></span>
           </a>
+          <p class="footer-tagline">An independent, hand-curated index of high-signal learning resources for engineers and IT practitioners.</p>
         </div>
         <div class="footer-links-grid">
           <div class="footer-col">
             <h3 class="footer-col-title">Browse</h3>
+            <a href="../index.html#featured" class="footer-link">Spotlight</a>
             <a href="../index.html#categories" class="footer-link">Categories</a>
+            <a href="../index.html#tutorials" class="footer-link">Directory</a>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Blog</h3>
-            <a href="free-ccna-study-resources-2026.html" class="footer-link">Free CCNA Resources</a>
+            <h3 class="footer-col-title">Support</h3>
+            <a href="https://ko-fi.com/devnestlearn" target="_blank" rel="noopener noreferrer" class="footer-link">Support on Ko-fi</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 DevNest.</span>
+        <span>Curated Tech Learning Directory</span>
       </div>
     </div>
   </footer>
 
-  <!-- ── TOAST ── -->
-  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
-
   <!-- ── BACK TO TOP / SCROLL TO BOTTOM ── -->
-  <button class="scroll-to-bottom" id="scroll-to-bottom" aria-label="Scroll to bottom">↓</button>
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+  <button class="scroll-to-bottom" id="scroll-to-bottom" aria-label="Scroll to bottom">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+  </button>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+  </button>
 
-  <script src="../app.js"></script>
+  <script src="../app.js?v=2.0"></script>
 </body>
 </html>
