@@ -1071,22 +1071,15 @@ textarea:focus-visible {
   box-shadow: var(--shadow2);
 }
 .bento-card.trial-o-reilly {
-  grid-column: span 2;
-}
-.bento-card.trial-cbt-nuggets {
-  grid-column: span 1;
+  grid-column: span 3;
 }
 @media (max-width: 1024px) {
   .bento-card.trial-o-reilly {
     grid-column: span 2;
   }
-  .bento-card.trial-cbt-nuggets {
-    grid-column: span 2;
-  }
 }
 @media (max-width: 768px) {
-  .bento-card.trial-o-reilly,
-  .bento-card.trial-cbt-nuggets {
+  .bento-card.trial-o-reilly {
     grid-column: span 1;
   }
 }

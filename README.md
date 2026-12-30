@@ -1,4 +1,4 @@
-﻿# DevNest (TechHub)
+# DevNest (TechHub)
 
 A modern, curated repository of high-quality technology learning resources, video courses, and interactive tutorials across Software Development, Cloud & IT, Cybersecurity, and Networking.
 
@@ -59,7 +59,7 @@ Example tutorial schema:
 }
 ```
 
-> **Note**: Free trial promotions (such as O'Reilly Media `id: -17` and CBT Nuggets `id: -1`) have dedicated layout slots in the hero bento cards.
+> **Note**: Free trial promotions (such as O'Reilly Media `id: -17`) have dedicated layout slots in the hero bento cards.
 
 ---
 
