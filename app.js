@@ -56,28 +56,28 @@ const CATEGORIES = [
     name: 'Software Development', 
     emoji: '💻',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line><line x1="12" y1="16" x2="12" y2="20"></line><polyline points="9 8 7 10 9 12"></polyline><polyline points="15 8 17 10 15 12"></polyline></svg>`, 
-    color: '#6366f1' 
+    color: 'var(--cat-software-dev)' 
   },
   { 
     id: 'devops',  
     name: 'Cloud and IT',    
     emoji: '☁️',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>`, 
-    color: '#f59e0b' 
+    color: 'var(--cat-devops)' 
   },
   { 
     id: 'security',
     name: 'Cybersecurity',     
     emoji: '🔒',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`, 
-    color: '#ff4a4a' 
+    color: 'var(--cat-security)' 
   },
   { 
     id: 'networking',  
     name: 'Networking',          
     emoji: '📡',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><line x1="12" y1="8" x2="12" y2="12"></line></svg>`, 
-    color: '#38bdf8' 
+    color: 'var(--cat-networking)' 
   },
 ];
 
@@ -767,11 +767,14 @@ function renderSuggestions(suggestions) {
     return;
   }
 
+  const kindLabels = { category: 'Category', tag: 'Topic', title: 'Resource' };
   container.innerHTML = suggestions.map((s, idx) => {
     const safeTerm = escapeHtml(s.term);
+    const kind = kindLabels[s.type] || 'Match';
     return `
     <div class="suggestion-item" data-term="${safeTerm}" role="option" aria-selected="false" id="suggestion-item-${idx}">
-      <span>${safeTerm}</span>
+      <span class="suggestion-term">${safeTerm}</span>
+      <span class="suggestion-kind">${kind}</span>
     </div>`;
   }).join('');
 
@@ -873,7 +876,7 @@ function renderCategories() {
     return a.name.localeCompare(b.name);
   });
 
-  grid.innerHTML = sortedCategories.map(cat => `
+  grid.innerHTML = sortedCategories.map((cat, idx) => `
     <a href="?category=${state.category === cat.id ? 'all' : cat.id}"
        class="cat-card animate-in ${state.category === cat.id ? 'active' : ''}"
        data-catid="${cat.id}"
@@ -881,9 +884,14 @@ function renderCategories() {
        aria-label="Filter by ${cat.name}"
        aria-pressed="${state.category === cat.id ? 'true' : 'false'}"
        style="--cat-color: ${cat.color}">
-      <span class="cat-emoji" aria-hidden="true">${cat.icon}</span>
-      <span class="cat-name">${cat.name}</span>
-      <span class="cat-count">${counts[cat.id] || 0} resources</span>
+      <div class="cat-card-top">
+        <span class="cat-index" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>
+        <span class="cat-emoji" aria-hidden="true">${cat.icon}</span>
+      </div>
+      <div class="cat-card-body">
+        <span class="cat-name">${cat.name}</span>
+        <span class="cat-count">${counts[cat.id] || 0} resources</span>
+      </div>
     </a>
   `).join('');
 
@@ -918,24 +926,23 @@ function renderFeatured() {
   const featured = TUTORIALS_DATA.find(t => t.featured) || TUTORIALS_DATA[0];
   const cat = getCategoryById(featured.category);
 
-  // Card 1: Featured Card (span 3)
   const featuredHtml = `
-    <div class="bento-card featured animate-in" style="--i:0">
-      <div class="bento-featured-content" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <span class="featured-badge" style="position: static; margin-bottom: 1rem; display: inline-block; padding: 0.3rem 0.7rem; border-radius: 100px; font-size: 0.72rem; font-weight: 700; background: var(--gradient); color: #fff; letter-spacing: 0.05em;"><span aria-hidden="true">⭐</span> Featured</span>
-          <div class="featured-category" style="font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-light); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;"><span class="featured-category-icon">${cat?.icon || ''}</span> ${cat?.name || featured.category}</div>
-          <h3 class="featured-title" style="font-size: 1.5rem; font-weight: 800; color: var(--text); margin-bottom: 0.75rem; line-height: 1.3;">${featured.title}</h3>
-          <p class="featured-desc" style="font-size: 0.92rem; color: var(--text2); line-height: 1.65; margin-bottom: 1.5rem;">${featured.description}</p>
+    <article class="bento-card featured animate-in">
+      <div>
+        <div class="spotlight-meta">
+          <span class="spotlight-kicker">Editor's Pick</span>
+          <span class="spotlight-cat"><span class="featured-category-icon" aria-hidden="true">${cat?.icon || ''}</span> ${cat?.name || featured.category}</span>
         </div>
-        <div class="featured-footer" style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
-          <span class="featured-author" style="font-size: 0.82rem; color: var(--text3);">by ${featured.author} · ${featured.source}</span>
-          <a href="${getAffiliateUrl(featured.url)}" target="_blank" rel="noopener noreferrer" class="btn-featured">
-            Start Learning <span>→</span>
-          </a>
-        </div>
+        <h3 class="spotlight-title">${escapeHtml(featured.title)}</h3>
+        <p class="spotlight-desc">${escapeHtml(featured.description)}</p>
       </div>
-    </div>
+      <div class="spotlight-footer">
+        <span class="spotlight-author">by ${escapeHtml(featured.author)} · ${escapeHtml(featured.source)}</span>
+        <a href="${getAffiliateUrl(featured.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Start Learning <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
   `;
 
   // Fetch trial promotion
@@ -944,22 +951,22 @@ function renderFeatured() {
   let trialsHtml = '';
   if (oreilly) {
     trialsHtml += `
-      <div class="bento-card trial trial-o-reilly animate-in" style="--i:1">
+      <article class="bento-card trial trial-o-reilly animate-in">
         <div>
-          <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap;">
-            <span class="trial-badge" style="margin-bottom: 0;">${cleanText(oreilly.trialLabel)}</span>
-            <span style="font-size: 0.72rem; font-weight: 700; background: rgba(255,255,255,0.06); color: var(--text2); padding: 0.28rem 0.75rem; border-radius: 100px; border: 1px solid var(--border); letter-spacing: 0.04em;">No Credit Card Required</span>
+          <div class="spotlight-meta">
+            <span class="trial-badge">${escapeHtml(cleanText(oreilly.trialLabel))}</span>
+            <span class="trial-note-badge">No Credit Card</span>
           </div>
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 0.5rem; line-height: 1.3;">${oreilly.title}</h3>
-          <p style="font-size: 0.88rem; color: var(--text2); line-height: 1.5; margin-bottom: 1.5rem;">${oreilly.description}</p>
+          <h3 class="spotlight-title">${escapeHtml(oreilly.title)}</h3>
+          <p class="spotlight-desc">${escapeHtml(oreilly.description)}</p>
         </div>
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
-          <span style="font-size: 0.8rem; color: var(--text3);">by ${oreilly.author}</span>
-          <a href="${getAffiliateUrl(oreilly.url)}" target="_blank" rel="noopener noreferrer" class="btn-featured" style="background: linear-gradient(135deg, #ffaa00, #ff6b00); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
-            Start Trial <span>→</span>
+        <div class="spotlight-footer">
+          <span class="spotlight-author">by ${escapeHtml(oreilly.author)}</span>
+          <a href="${getAffiliateUrl(oreilly.url)}" target="_blank" rel="noopener noreferrer" class="btn-warm">
+            Start Trial <span aria-hidden="true">→</span>
           </a>
         </div>
-      </div>
+      </article>
     `;
   }
 
@@ -1021,30 +1028,29 @@ function cleanText(str) {
 
 function renderTutorialCard(t) {
   const cat = getCategoryById(t.category);
-  const trialBadge = t.freeTrial
-    ? `<span class="trial-badge">${cleanText(t.trialLabel || 'Free Trial')}</span>`
+  const accessBadge = t.freeTrial
+    ? `<span class="access-badge access-badge-trial">${escapeHtml(cleanText(t.trialLabel || 'Free Trial'))}</span>`
     : (t.freeAccount
-      ? `<span class="free-account-badge">Free Account Available</span>`
+      ? `<span class="access-badge">Free Account</span>`
       : (t.badge
-        ? `<span class="free-account-badge">${cleanText(t.badge)}</span>`
+        ? `<span class="access-badge">${escapeHtml(cleanText(t.badge))}</span>`
         : ''));
-  const linkLabel = t.freeTrial ? `Start Free Trial <span>→</span>` : `Open <span>↗</span>`;
+  const linkLabel = t.freeTrial ? `Start Trial <span aria-hidden="true">→</span>` : `Open <span aria-hidden="true">↗</span>`;
   const linkClass = t.freeTrial ? 'tut-link tut-link-trial' : 'tut-link';
   return `
-  <article class="tut-card animate-in ${t.freeTrial ? 'tut-card-trial' : ''}" id="tut-${t.id}" style="--cat-color: ${cat?.color || '#7c5cff'}">
-    <div class="tut-card-accent"></div>
+  <article class="tut-card animate-in ${t.freeTrial ? 'tut-card-trial' : ''}" id="tut-${t.id}" style="--cat-color: ${cat?.color || 'var(--accent-ink)'}">
     <div class="tut-card-body">
       <div class="tut-card-top">
-        <span class="tut-cat-badge chip">
+        <span class="tut-cat-badge">
           <span class="tut-card-cat-icon" aria-hidden="true">${cat?.icon || ''}</span> ${cat?.name || t.category}
         </span>
+        ${accessBadge}
       </div>
-      ${trialBadge}
-      <h3 class="tut-title">${t.title}</h3>
-      <p class="tut-desc">${t.description}</p>
+      <h3 class="tut-title">${escapeHtml(t.title)}</h3>
+      <p class="tut-desc">${escapeHtml(t.description)}</p>
     </div>
     <div class="tut-card-footer">
-      <span class="tut-source"><span aria-hidden="true">🔗</span> ${t.source}</span>
+      <span class="tut-source">${escapeHtml(t.source)}</span>
       <a href="${getAffiliateUrl(t.url)}" target="_blank" rel="noopener noreferrer" class="${linkClass}" id="open-tut-${t.id}">
         ${linkLabel}
       </a>
@@ -1065,7 +1071,7 @@ function populateSelects() {
   const catFilter = $('#cat-filter');
   if (catFilter) {
     CATEGORIES.forEach(cat => {
-      const opt = `<option value="${cat.id}">${cat.emoji} ${cat.name}</option>`;
+      const opt = `<option value="${cat.id}">${cat.name}</option>`;
       catFilter.insertAdjacentHTML('beforeend', opt);
     });
   }
@@ -1141,7 +1147,7 @@ function bindEvents() {
       hamburger.classList.toggle('open', isOpen);
       hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
-    $$('.mobile-link, .mobile-cta').forEach(el => el.addEventListener('click', () => {
+    $$('.mobile-link').forEach(el => el.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
       hamburger.classList.remove('open');
       hamburger.setAttribute('aria-expanded', 'false');
@@ -1151,30 +1157,58 @@ function bindEvents() {
   // ── Dark / Light mode
   const themeBtn = $('#theme-toggle');
   if (themeBtn) {
-    const updateThemeLabel = () => {
-      const isLight = document.documentElement.classList.contains('light-mode');
-      themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    const sunIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    const syncThemeButton = () => {
+      const isDark = document.documentElement.classList.contains('dark-mode');
+      themeBtn.innerHTML = isDark ? sunIcon : moonIcon;
+      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     };
-    
+
     themeBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('light-mode');
-      const isLight = document.documentElement.classList.contains('light-mode');
-      themeBtn.textContent = isLight ? '☀️' : '🌙';
-      updateThemeLabel();
-      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      document.documentElement.classList.toggle('dark-mode');
+      const isDark = document.documentElement.classList.contains('dark-mode');
+      syncThemeButton();
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
-    // restore
-    if (document.documentElement.classList.contains('light-mode')) {
-      themeBtn.textContent = '☀️';
-    }
-    updateThemeLabel();
+
+    syncThemeButton();
   }
 
-  // ── Search
+  // ── Quick search shortcut (/)
   const searchInput = $('#search-input');
   if (searchInput) {
+    let ignoreNextSlash = false;
+    let slashGuardTimer = null;
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const active = document.activeElement;
+      const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable);
+      if (!isTyping) {
+        e.preventDefault();
+        ignoreNextSlash = true;
+        clearTimeout(slashGuardTimer);
+        slashGuardTimer = setTimeout(() => { ignoreNextSlash = false; }, 120);
+        searchInput.focus();
+      }
+    });
+    searchInput.addEventListener('beforeinput', (e) => {
+      if (ignoreNextSlash && e.data === '/') {
+        e.preventDefault();
+        ignoreNextSlash = false;
+      }
+    });
     let debounce;
     searchInput.addEventListener('input', () => {
+      if (ignoreNextSlash) {
+        ignoreNextSlash = false;
+        if (searchInput.value === '/') {
+          searchInput.value = '';
+          hideSuggestions();
+          return;
+        }
+      }
       const val = searchInput.value;
       if (!val.trim()) {
         hideSuggestions();
@@ -1330,14 +1364,6 @@ function init() {
   if (hasDeepLink) {
     requestAnimationFrame(() => scrollToTutorials());
   }
-
-  // Animate hero entrance staggered
-  setTimeout(() => {
-    $$('.hero-content > *').forEach((el, i) => {
-      el.style.transitionDelay = `${i * 0.08}s`;
-      el.classList.add('visible');
-    });
-  }, 100);
 }
 
 document.addEventListener('DOMContentLoaded', init);

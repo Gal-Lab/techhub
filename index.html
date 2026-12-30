@@ -13,16 +13,16 @@
     gtag('config', 'G-BM36JHDD2Q');
   </script>
   <title>DevNest – Curated Tech Resources</title>
-  <meta name="description" content="DevNest is your curated directory of tech learning resources — web development, AI/ML, DevOps, security & more. Filter, discover, and level up your skills today." />
-  <meta name="keywords" content="tech resources, programming, web development, machine learning, DevOps, learning resources" />
+  <meta name="description" content="DevNest is your curated directory of tech learning resources across software development, cloud & IT, cybersecurity, and networking. Filter, discover, and level up your skills today." />
+  <meta name="keywords" content="tech resources, programming, software development, cloud, DevOps, cybersecurity, networking, learning resources" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://devnest-learn.pages.dev/" />
   <meta property="og:title" content="DevNest – Curated Tech Resources" />
-  <meta property="og:description" content="Browse 500+ curated tech learning resources across web development, AI/ML, DevOps, security &amp; networking — all in one place. Free, verified, and updated daily." />
+  <meta property="og:description" content="Browse curated tech learning resources across software development, cloud &amp; IT, cybersecurity, and networking — all in one place." />
   <meta property="og:image" content="https://devnest-learn.pages.dev/hero_banner.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="DevNest – Curated Tech Resources" />
-  <meta name="twitter:description" content="Browse 500+ curated tech learning resources across web development, AI/ML, DevOps, security &amp; networking — all in one place. Free, verified, and updated daily." />
+  <meta name="twitter:description" content="Browse curated tech learning resources across software development, cloud &amp; IT, cybersecurity, and networking — all in one place." />
   <meta name="twitter:image" content="https://devnest-learn.pages.dev/hero_banner.webp" />
   <link rel="canonical" href="https://devnest-learn.pages.dev/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -31,15 +31,15 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1.4" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2.0" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "DevNest",
     "url": "https://devnest-learn.pages.dev/",
-    "description": "DevNest is your curated directory of tech learning resources — web development, AI/ML, DevOps, security & more. Filter, discover, and level up your skills today.",
+    "description": "DevNest is your curated directory of tech learning resources across software development, cloud & IT, cybersecurity, and networking. Filter, discover, and level up your skills today.",
     "publisher": {
       "@type": "Organization",
       "name": "DevNest",
@@ -64,8 +64,8 @@
   <script>
     (function() {
       const theme = localStorage.getItem('theme');
-      if (theme === 'light' || (!theme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-        document.documentElement.classList.add('light-mode');
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark-mode');
       }
     })();
   </script>
@@ -75,14 +75,25 @@
   <header class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="#home" class="logo" id="logo-link">
-        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+            <polygon points="12 2.5 20 7.25 20 16.75 12 21.5 4 16.75 4 7.25"></polygon>
+            <circle cx="12" cy="12" r="2.25" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
         <span class="logo-text">Dev<span class="logo-accent">Nest</span></span>
       </a>
-      <nav class="nav-links" id="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#featured" class="nav-link">Spotlight</a>
         <a href="#categories" class="nav-link">Categories</a>
+        <a href="#tutorials" class="nav-link">Directory</a>
       </nav>
       <div class="nav-actions">
-        <button class="btn-ghost" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </div>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
@@ -92,58 +103,63 @@
 
   <!-- ── MOBILE MENU ── -->
   <nav aria-label="Mobile navigation" class="mobile-menu" id="mobile-menu">
+    <a href="#featured" class="mobile-link">Spotlight</a>
     <a href="#categories" class="mobile-link">Categories</a>
+    <a href="#tutorials" class="mobile-link">Directory</a>
   </nav>
 
   <main id="main-content" tabindex="-1">
 
-  <!-- ── HERO ── -->
+  <!-- ── HERO MASTHEAD ── -->
   <section class="hero" id="home">
-    <div class="hero-bg">
-      <div class="hero-orb hero-orb-1"></div>
-      <div class="hero-orb hero-orb-2"></div>
-      <div class="hero-orb hero-orb-3"></div>
-      <div class="hero-overlay"></div>
-    </div>
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        <span id="hero-badge-count">48 Curated Resources</span>
-      </div>
-      <h1 class="hero-title">
-        Find the Best Tech Resources<br />
-        <span class="gradient-text">All in One Place</span>
-      </h1>
-      <p class="hero-subtitle">
-        Discover trusted resources, save time
-      </p>
-      <div class="search-bar-wrapper" id="search-wrapper">
-        <div class="search-bar">
-          <svg class="search-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text3); margin-right: 0.2rem;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input
-            type="search"
-            id="search-input"
-            class="search-input"
-            role="combobox"
-            placeholder="Search resources, topics, or technologies…"
-            aria-label="Search resources"
-            autocomplete="off"
-            aria-autocomplete="list"
-            aria-controls="search-suggestions"
-            aria-expanded="false"
-            aria-haspopup="listbox"
-          />
-          <div class="search-suggestions hidden" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
-          <button class="search-btn" id="search-btn">Search</button>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-dateline">
+          <span>Curated Tech Index</span>
+          <span class="hero-dateline-sep" aria-hidden="true">/</span>
+          <span id="hero-badge-count">48 Curated Resources</span>
+        </p>
+        <h1 class="hero-title">
+          Find the best tech resources,<br />
+          <em class="hero-emphasis">all in one place.</em>
+        </h1>
+        <p class="hero-subtitle">
+          Discover trusted courses, documentation, and hands-on guides, vetted to save you time.
+        </p>
+        <div class="search-bar-wrapper" id="search-wrapper">
+          <div class="search-bar">
+            <svg class="search-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              role="combobox"
+              placeholder="Search resources, topics, or technologies…"
+              aria-label="Search resources"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="search-suggestions"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+            />
+            <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+            <div class="search-suggestions hidden" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+            <button class="search-btn" id="search-btn">Search</button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── FEATURED TUTORIALS ── -->
+  <!-- ── SPOTLIGHT ── -->
   <section class="featured-section" id="featured">
     <div class="container">
-      <h2 class="sr-only">Featured Resources</h2>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Spotlight</span>
+          <h2 class="section-title">Featured &amp; Partner Picks</h2>
+        </div>
+      </div>
       <div class="bento-dashboard" id="featured-grid">
         <!-- generated by JS -->
       </div>
@@ -154,7 +170,11 @@
   <section class="categories-section" id="categories">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Explore Categories</h2>
+        <div>
+          <span class="section-kicker">Index</span>
+          <h2 class="section-title">Explore Categories</h2>
+        </div>
+        <span class="section-note">Select a discipline to filter the directory</span>
       </div>
       <div class="category-grid" id="category-grid">
         <!-- generated by JS -->
@@ -162,11 +182,15 @@
     </div>
   </section>
 
-  <!-- ── ALL TUTORIALS ── -->
+  <!-- ── DIRECTORY ── -->
   <section class="tutorials-section" id="tutorials">
     <div class="container">
-      <h2 class="sr-only">Discover Resources</h2>
-      <div class="tutorials-header">
+      <div class="tutorials-toolbar">
+        <div class="tutorials-heading">
+          <span class="section-kicker">Directory</span>
+          <h2 class="section-title">Curated Resources</h2>
+          <span class="results-count" id="results-count">Showing all resources</span>
+        </div>
         <div class="filter-bar" id="filter-bar">
           <div class="filter-group">
             <label class="filter-label" for="cat-filter">Category</label>
@@ -174,22 +198,19 @@
               <option value="all">All Categories</option>
             </select>
           </div>
-
           <button class="btn-ghost filter-reset" id="reset-filters">Reset</button>
         </div>
-      </div>
-
-      <div class="sort-bar">
-        <span class="results-count" id="results-count">Showing all resources</span>
       </div>
 
       <div class="tutorials-grid" id="tutorials-grid">
         <!-- generated by JS -->
       </div>
       <div class="no-results hidden" id="no-results">
-        <div class="no-results-icon" aria-hidden="true">🔭</div>
-        <h3>No resources found</h3>
-        <p>Try adjusting your search or filters</p>
+        <div class="no-results-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <h3>No matching resources</h3>
+        <p>Try a different keyword or reset your active category filter.</p>
         <button class="btn-primary" id="clear-search">Clear Search</button>
       </div>
       <div class="load-more-wrapper" id="load-more-wrapper">
@@ -206,14 +227,22 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="#home" class="logo">
-            <span class="logo-icon" aria-hidden="true">⬡</span>
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+                <polygon points="12 2.5 20 7.25 20 16.75 12 21.5 4 16.75 4 7.25"></polygon>
+                <circle cx="12" cy="12" r="2.25" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
             <span class="logo-text">Dev<span class="logo-accent">Nest</span></span>
           </a>
+          <p class="footer-tagline">An independent, hand-curated index of high-signal learning resources for engineers and IT practitioners.</p>
         </div>
         <div class="footer-links-grid">
           <div class="footer-col">
             <h3 class="footer-col-title">Browse</h3>
+            <a href="#featured" class="footer-link">Spotlight</a>
             <a href="#categories" class="footer-link">Categories</a>
+            <a href="#tutorials" class="footer-link">Directory</a>
           </div>
           <div class="footer-col">
             <h3 class="footer-col-title">Support</h3>
@@ -223,17 +252,19 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 DevNest.</span>
+        <span>Curated Tech Learning Directory</span>
       </div>
     </div>
   </footer>
 
-  <!-- ── TOAST ── -->
-  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
-
   <!-- ── BACK TO TOP / SCROLL TO BOTTOM ── -->
-  <button class="scroll-to-bottom" id="scroll-to-bottom" aria-label="Scroll to bottom">↓</button>
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+  <button class="scroll-to-bottom" id="scroll-to-bottom" aria-label="Scroll to bottom">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+  </button>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+  </button>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2.0"></script>
 </body>
 </html>
