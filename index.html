@@ -108,7 +108,7 @@
     <div class="hero-content">
       <div class="hero-badge">
         <span class="badge-dot"></span>
-        <span id="hero-badge-count">500+ Curated Resources</span>
+        <span id="hero-badge-count">48 Curated Resources</span>
       </div>
       <h1 class="hero-title">
         Find the Best Tech Resources<br />
@@ -124,6 +124,7 @@
             type="search"
             id="search-input"
             class="search-input"
+            role="combobox"
             placeholder="Search resources, topics, or technologies…"
             aria-label="Search resources"
             autocomplete="off"
@@ -132,7 +133,7 @@
             aria-expanded="false"
             aria-haspopup="listbox"
           />
-          <div class="search-suggestions hidden" id="search-suggestions" role="listbox"></div>
+          <div class="search-suggestions hidden" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
           <button class="search-btn" id="search-btn">Search</button>
         </div>
       </div>
@@ -216,7 +217,7 @@
           </div>
           <div class="footer-col">
             <h3 class="footer-col-title">Support</h3>
-            <a href="https://ko-fi.com/devnestlearn" target="_blank" class="footer-link">Support on Ko-fi</a>
+            <a href="https://ko-fi.com/devnestlearn" target="_blank" rel="noopener noreferrer" class="footer-link">Support on Ko-fi</a>
           </div>
         </div>
       </div>
